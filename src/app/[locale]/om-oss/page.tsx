@@ -90,10 +90,9 @@ export default async function OmOss() {
           className='font-bold text-4xl md:text-5xl lg:mb-28'
         >
           {t('about.title')}
-          <span
-            // TODO: Consider removing this and adding the style to the heading.
-            className='block w-1/2 h-1 bg-jobloop-primary-green mt-2 mb-6'
-          />
+          <span className='
+            block w-1/2 h-1 bg-jobloop-primary-green mt-2 mb-6
+          '/>
         </h1>
         <div // NOTE: This currently balances against the heading by using a negative top margin to maintain visual alignment. Might need adjustment if heading size changes.
           className='
@@ -109,30 +108,24 @@ export default async function OmOss() {
             className='w-full h-56 lg:h-80 object-cover'
           />
         </div>
-        <p
-          className='
-            -mt-2 text-base font-bold md:text-xl md:leading-loose
-            xl:leading-loose lg:mb-8
-          '
-        >
+        <p className='
+          -mt-2 text-base font-bold md:text-xl md:leading-loose
+          xl:leading-loose lg:mb-8
+        '>
           {t('about.paragraph-1')}
         </p>
-        <p
-          className='
-            mt-4 text-base text-neutral-600 md:text-xl md:leading-loose
-            xl:leading-loose lg:mb-8
-          '
-        >
+        <p className='
+          mt-4 text-base text-neutral-600 md:text-xl md:leading-loose
+          xl:leading-loose lg:mb-8
+        '>
           {t('about.paragraph-2')}
         </p>
-        <aside // Set as aside due to this not being required to understand the current content
-          className='
-            relative rounded-xl p-6 mt-4
-            bg-jobloop-primary-orange/5 border border-jobloop-primary-orange
-            shadow-lg shadow-jobloop-secondary-orange/15
-            lg:w-2/5 lg:float-left lg:mt-0 lg:mr-8 lg:mb-4
-          '
-        >
+        <aside className='
+          relative rounded-xl p-6 mt-4
+          bg-jobloop-primary-orange/5 border border-jobloop-primary-orange
+          shadow-lg shadow-jobloop-secondary-orange/15
+          lg:w-2/5 lg:float-left lg:mt-0 lg:mr-8 lg:mb-4
+        '>
           <p className='
             text-base text-center text-pretty md:leading-loose lg:text-xl
           '>
@@ -145,12 +138,10 @@ export default async function OmOss() {
             '
           />
         </aside>
-        <p
-          className={`
-            mt-6 text-base text-neutral-600
-            md:text-xl md:leading-loose xl:leading-loose
-          `}
-        >
+        <p className='
+          mt-6 text-base text-neutral-600
+          md:text-xl md:leading-loose xl:leading-loose
+        '>
           {t('about.paragraph-4')}
         </p>
       </section>
@@ -162,7 +153,6 @@ export default async function OmOss() {
           bg-jobloop-primary-green/5 border border-jobloop-primary-green
           rounded-xl shadow-lg shadow-jobloop-secondary-green/15
         '
-        // TODO: Consider adding a heading for this aside to improve accessibility, instead of relying solely on aria-label.
         aria-label={t('about.cta-1.aria-title')}
       >
         <p className='text-lg md:text-xl xl:text-2xl md:leading-loose text-center mb-6 mx-2'>

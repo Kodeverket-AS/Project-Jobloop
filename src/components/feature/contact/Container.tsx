@@ -99,26 +99,13 @@ export default function ContactContainer({
     return () => document.removeEventListener('keydown', onEsc);
   }, [onEsc]);
 
-
-  /**
-   * Any CSS (for example, list-style: none;) that removes the markers from
-   * ordered or unordered lists will stop Safari from exposing the list as a
-   * list to assistive technologies. That is, Safari will not expose the
-   * affected <ul> or <ol> as having a role of list. Accordingly, the VoiceOver
-   * screen reader will not identify such elements as lists to the user.
-   * 
-   * To ensure that an ordered or unordered list with no list markers is exposed
-   * as a list in Safari, add role="list" to the <ol> or <ul>.
-   * 
-   // TODO: Find out if this is still relevant when using next.js
-   */
-  // TODO: Remove divs where possible
+  // TODO: Consider using fieldsets for better accessibility (if so, it might need a legend to not cause WCAG issues)
   return (
     <article
       className='
         space-y-12 bg-linear-to-br from-jobloop-primary-green/5 via-white
-        to-jobloop-primary-orange/5 p-8 rounded-2xl
-        border border-jobloop-primary-green/10
+        to-jobloop-primary-orange/5 p-8 rounded-2xl border
+        border-jobloop-primary-green/10
       '
       aria-labelledby='contact-title'
     >
@@ -142,10 +129,7 @@ export default function ContactContainer({
         onSubmit={(e) => e.preventDefault()}
       >
         <div className='grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6'>
-          <div
-            className='relative'
-            // TODO: Consider using a fieldset for better accessibility (if so, it might need a legend to not cause WCAG issues)
-          >
+          <div className='relative'>
             <label
               htmlFor='name'
               className='sr-only'
@@ -190,10 +174,7 @@ export default function ContactContainer({
             </div>
           </div>
 
-          <div
-            className='relative'
-            // TODO: Consider using a fieldset for better accessibility (if so, it might need a legend to not cause WCAG issues)
-          >
+          <div className='relative'>
             <label
               htmlFor='department'
               className='sr-only'
@@ -287,7 +268,6 @@ export default function ContactContainer({
       <ul
         className='space-y-16'
         role='list'
-        // aria-label={t('search.results')}
         // TODO: Set aria-label to state if the list is filtered
       >
         {Object.keys(groupByRole)
@@ -304,9 +284,7 @@ export default function ContactContainer({
           <li // TODO: Find out if using a list item is correct for the accessibility of a "no results" message.
             className='text-center py-12'
           >
-            <h2 // TODO: Would it be better if this is a h2?
-              className='text-lg text-slate-600 mb-4'
-            >
+            <h2 className='text-lg text-slate-600 mb-4'>
               {t('search.empty.text')}
             </h2>
             <button
@@ -316,7 +294,6 @@ export default function ContactContainer({
                 setIsFiltered(false);
                 setFiltered(data);
               }}
-              // TODO: Fix text contrast for better accessibility.
               className='
                 text-jobloop-primary-green hover:underline font-medium
                 cursor-pointer

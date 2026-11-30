@@ -1,8 +1,6 @@
 import { LuMail, LuPhone } from 'react-icons/lu';
 
 // TODO: Translate this!
-// TODO: Fix color contrast for accessibility.
-// TODO: Remove div if possible.
 export default function ContactSection() {
   return (
     <section

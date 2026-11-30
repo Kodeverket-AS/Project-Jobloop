@@ -16,7 +16,6 @@ export function SocialMediaCard({ text, link, icon }: SocialMediaCardProps) {
     window.location.href = link;
   };
 
-  // TODO: Check if this page is actually linked anywhere, if not, consider doing something about that.
   return (
     <a
       href={link}

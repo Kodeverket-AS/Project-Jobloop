@@ -3,7 +3,6 @@ import CourseCard from './CourseCard';
 import { Tiltak } from '@/types/sanity/sanity.types';
 import { getTranslations } from 'next-intl/server';
 
-// TODO: Find out if something can be done about the parent div.
 export default async function CourseSummary(tiltak: Tiltak) {
   const t = await getTranslations('base.components');
   return (

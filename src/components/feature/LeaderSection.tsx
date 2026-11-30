@@ -4,7 +4,6 @@ import { PortableText } from '@portabletext/react';
 import { urlFor } from '@/lib/Sanity';
 import { getTranslations } from 'next-intl/server';
 
-// TODO: Consider adding a link to the contact page for each course leader?
 export default async function LeaderSection({ leaders }: { leaders: Tiltak['courseLeaders'] }) {
   if (!leaders || leaders.length === 0) {
     return null;
@@ -40,12 +39,10 @@ export default async function LeaderSection({ leaders }: { leaders: Tiltak['cour
             w-full md:w-2/3 space-y-2 md:space-y-3 min-w-0 order-last
           '>
             {/* TODO: Consider if the name of the person matters more than their position. Especially for course leaders, who are already under a heading indicating their role.  */}
-            <h3
-              className='
-                text-kv-black text-lg md:text-xl font-bold w-fit pb-1.5
-                border-b-2 border-jobloop-primary-green
-              '
-            >
+            <h3 className='
+              text-kv-black text-lg md:text-xl font-bold w-fit pb-1.5
+              border-b-2 border-jobloop-primary-green
+            '>
               {courseLeader.position}
             </h3>
             <p className='text-base font-semibold text-jobloop-primary-green'>
@@ -58,19 +55,16 @@ export default async function LeaderSection({ leaders }: { leaders: Tiltak['cour
                 leading-relaxed not-italic
               '>
                 <PortableText
-                  // TODO: Find out how to access location, email, and phone number, and add proper links to addresses and phone numbers. Possibly, request that location, email and phone number be served one at a time to allow for easier parsing.
+                  // TODO: Serve location, email, and phone number separately, and link them properly.
                   value={courseLeader.description}
                 />
               </address>
             )}
           </div>
 
-          <div
-            // TODO: Try to get rid of the remaining divs.
-            className='
-              w-full md:w-1/3 flex justify-center shrink-0 order-first
-            '
-          >
+          <div className='
+            w-full md:w-1/3 flex justify-center shrink-0 order-first
+          '>
             <div className='
               relative overflow-hidden rounded-lg shadow-md group bg-linear-to-br
               from-jobloop-primary-green/20 to-jobloop-primary-orange/20
@@ -84,8 +78,7 @@ export default async function LeaderSection({ leaders }: { leaders: Tiltak['cour
                   }
                   width={300}
                   height={300}
-                  // TODO: Improve alt text ("image of ..." should be avoided as screen-readers announce that it is an image), and translate it.
-                  alt={courseLeader.image?.alt || `Bilde av ${courseLeader.name}`}
+                  alt={courseLeader.image?.alt || `${courseLeader.name}`}
                   className='
                     object-cover w-32 h-32 sm:w-40 sm:h-40 lg:w-44 lg:h-44
                     motion-safe:group-hover:scale-105 transition-transform

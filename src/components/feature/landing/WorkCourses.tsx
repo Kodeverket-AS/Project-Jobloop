@@ -63,7 +63,6 @@ export default async function WorkCourses() {
     },
   ];
 
-  // TODO: Add section to relevant parts.
   return (
     <article
       className='space-y-16'
@@ -82,7 +81,7 @@ export default async function WorkCourses() {
       <PartnerProject // TODO: Try to move this into the list below.
         title={t('work.partner.title')}
         text={t('work.partner.text')}
-        image={KodehodeImage} // TODO: Crop this image so that the checkerboard pattern is removed!
+        image={KodehodeImage}
         alt={t('work.partner.image.alt')}
         path='https://www.kodehode.no'
         btnText='kodehode.no'
@@ -99,19 +98,15 @@ export default async function WorkCourses() {
       </ul>
 
       {/* Temporary Quotes Solution */}
-      <section
-        className='
-          relative flex flex-col gap-8 px-8 pt-8 pb-12 overflow-hidden border-2
-          rounded-xl bg-jobloop-primary-orange/5
-          border-jobloop-primary-orange text-kv-black lg:gap-12
-        '
-      >
-        <h3
-          className='
+      <section className='
+        relative flex flex-col gap-8 px-8 pt-8 pb-12 overflow-hidden border-2
+        rounded-xl bg-jobloop-primary-orange/5 text-kv-black lg:gap-12
+        border-jobloop-primary-orange
+      '>
+        <h3 className='
           pb-2 mx-auto text-center border-b-4 border-jobloop-primary-orange
           w-fit text-[2rem]!
-          '
-        >
+        '>
           {t("work.quotes.title")}
         </h3>
         <ul className='flex flex-col gap-8 md:flex-row'>

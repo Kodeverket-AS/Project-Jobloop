@@ -152,7 +152,7 @@ export default async function Pilot() {
           </p>
           <Image
             src={GjensidigeImage}
-            alt={t('about.hero.image.alt')} // TODO: Update alt text to something more descriptive (use image description from previous use of this image?)
+            alt={t('about.hero.image.alt')}
             width={600}
             height={340}
             className='

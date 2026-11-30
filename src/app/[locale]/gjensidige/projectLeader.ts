@@ -1,5 +1,6 @@
 import KimImage from '@public/Kim.jpg';
 
+// TODO: Make sure that project leader info is correct before publishing (should there be multiple people mentioned, or should there just be one contact person for both pages of the Gjensidige offer?)
 // TODO: Update project leader image!
 // TODO: Consider updating the link to the booking page?
 /**

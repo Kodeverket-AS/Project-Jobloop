@@ -19,9 +19,9 @@ export default async function Nyhetsbrev() {
       '
     >
       <h1 className='pb-12 text-jobloop-primary-grey'>{t('socialMedia')}</h1>
-      <section
-        className='w-full flex flex-col lg:flex-row gap-10 p-16 justify-center'
-      >
+      <section className='
+        w-full flex flex-col lg:flex-row gap-10 p-16 justify-center
+      '>
         <SocialMediaCard
           text='Facebook'
           link='https://www.facebook.com/JobLoop.Norge/'

@@ -18,8 +18,8 @@ export default async function LandingHero() {
     >
       <div className='
         w-full h-full bg-neutral-800/20 backdrop-blur-xs mx-auto justify-center
-        flex flex-col gap-6 md:gap-8 lg:gap-10 items-center
-        px-6 md:px-8 lg:px-12 py-16 md:py-24 lg:py-32 xl:py-40 relative z-10
+        flex flex-col gap-6 md:gap-8 lg:gap-10 items-center px-6 md:px-8
+        lg:px-12 py-16 md:py-24 lg:py-32 xl:py-40 relative z-10
       '>
         <div className='text-center max-w-4xl'>
           <h1

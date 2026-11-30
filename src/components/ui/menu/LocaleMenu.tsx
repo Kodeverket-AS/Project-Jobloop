@@ -58,8 +58,6 @@ export default function LocaleMenu({ altColor }: { altColor: boolean }) {
     return () => document.removeEventListener('keydown', handleKeyDown);
   }, [isOpen]);
 
-  // TODO: Find out if it is possible to underline the svg-element in addition to the button.
-  // TODO: Have current locale background expand fully?
   return (
     <li
       ref={container}
@@ -80,13 +78,11 @@ export default function LocaleMenu({ altColor }: { altColor: boolean }) {
         {isPending ? <LuLoader className='animate-spin' /> : <MdLanguage aria-hidden='true' />}
         <span className='uppercase'>{curLocale}</span>
       </button>
-      <ul
-        className={`
-          w-36 absolute right-0 flex flex-col p-2 overflow-hidden bg-kv-white
-          shadow-md border-jobloop-primary-grey border rounded-md duration-200
-          ${isOpen ? 'visible opacity-100 z-99' : 'hidden opacity-0'}
-        `}
-      >
+      <ul className={`
+        w-36 absolute right-0 flex flex-col p-2 overflow-hidden bg-kv-white
+        shadow-md border-jobloop-primary-grey border rounded-md duration-200
+        ${isOpen ? 'visible opacity-100 z-99' : 'hidden opacity-0'}
+      `}>
         {routing.locales.map((locale) => {
           const isCurrent = curLocale === locale;
           const localeLabel = t('locales', { locale });

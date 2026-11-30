@@ -23,24 +23,19 @@ export default function ContactCard({ contact }: { contact: Contacts }) {
   const fullName = `${fname} ${lname}`.trim();
   const phone = mobile || '';
 
-  // TODO: Deal with increased image border causing image to shrink, which is an issue for prefers-reduced-motion users.
   return (
-    <li
-      className='
-        group rounded-xl border border-slate-200 bg-white shadow-xs
-        hover:shadow-md transition-all p-4 max-w-80 w-full h-full
-        text-center flex focus-within:rounded-xl focus-within:shadow-sm
-        focus-within:shadow-jobloop-primary-orange motion-safe:hover:scale-105
-        motion-safe:focus-within:scale-105 motion-safe:duration-300
-      '
-    >
+    <li className='
+      group flex  rounded-xl border border-slate-200 bg-white shadow-xs
+      hover:shadow-md transition-all p-4 max-w-80 w-full h-full text-center
+      motion-safe:hover:scale-105 motion-safe:focus-within:scale-105
+      motion-safe:duration-300 focus-within:rounded-xl focus-within:shadow-sm
+      focus-within:shadow-jobloop-primary-orange focus-within:outline-2
+      focus-within:outline-jobloop-primary-orange
+    '>
       <article
-        className='
-          w-full h-full flex flex-col items-center
-        '
+        className='w-full h-full flex flex-col items-center'
         aria-labelledby={`contact-${fullName.replace(/\s+/g, '-').toLowerCase()}`}
       >
-
         <h3
           id={`contact-${fullName.replace(/\s+/g, '-').toLowerCase()}`}
           className='
@@ -66,8 +61,7 @@ export default function ContactCard({ contact }: { contact: Contacts }) {
                 key={r}
                 className={`
                   relative
-                  ${
-                    role?.length > 1 && index !== role?.length - 1
+                  ${role?.length > 1 && index !== role?.length - 1
                     ? 'mr-1 after:absolute after:content-["·"] after:text-sm after:text-slate-600 after:h-full after:-right-2 after:top-0 after:flex after:items-center group-hover:after:text-jobloop-primary-orange'
                     : ''
                   }
@@ -89,8 +83,7 @@ export default function ContactCard({ contact }: { contact: Contacts }) {
                 key={c}
                 className={`
                   relative
-                  ${
-                    index > 0
+                  ${index > 0
                     ? 'ml-px before:absolute before:content-["·"] before:text-slate-500 before:text-xs before:h-full before:-left-1.5 before:flex before:justify-center before:items-center'
                     : ''
                   }
@@ -102,9 +95,9 @@ export default function ContactCard({ contact }: { contact: Contacts }) {
           </ul>
         )}
 
-        <address
-          className='mt-auto pt-4 w-full space-y-1 text-sm order-last not-italic'
-        >
+        <address className='
+          mt-auto pt-4 w-full space-y-1 text-sm order-last not-italic
+        '>
           {email && (
             <a
               href={`mailto:${email}`}

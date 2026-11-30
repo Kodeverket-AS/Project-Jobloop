@@ -47,24 +47,19 @@ export function LandingCoursesCard({
   const titleId = `${context}-course-${slug}`;
 
   return (
-    <li
-      className={`
-        flex
-        bg-white rounded-xl hover:shadow-md border border-gray-50
-        transition-all motion-safe:duration-200
-        ${context === 'school' ? 'shadow-sm' : 'shadow-xs'}
-      `}
-    >
+    <li className={`
+      flex bg-white rounded-xl hover:shadow-md border border-gray-50
+      transition-all motion-safe:duration-200
+      ${context === 'school' ? 'shadow-sm' : 'shadow-xs'}
+    `}>
       <article
         aria-labelledby={titleId}
         className={`
-          landing-card
-          group relative flex flex-col w-full p-6 gap-4
+          landing-card group relative flex flex-col w-full p-6 gap-4
           [&>a]:order-1 [&>h3]:order-2 [&>p]:order-3 [&>footer]:order-4
           xl:grid xl:grid-cols-2 xl:grid-rows-[1fr_auto_auto_auto_1fr]
-          xl:gap-x-6 xl:gap-y-4
-          focus-within:rounded-xl focus-within:border-2
-          focus-within:border-jobloop-primary-green
+          xl:gap-x-6 xl:gap-y-4 focus-within:rounded-xl focus-within:outline-2
+          focus-within:outline-jobloop-primary-green
           ${context === 'partners' ? 'xl:pb-0 xl:pt-2' : ''}
         `}
       >
@@ -73,39 +68,30 @@ export function LandingCoursesCard({
           className={`
             text-xl text-kv-black md:text-2xl font-semibold leading-tight
             xl:col-start-1 xl:row-start-2 xl:pt-0
-            ${context === 'partners'
-              ? 'lg:pt-2'
-              : 'pt-7 lg:pt-8'
-            }
+            ${context === 'partners' ? 'lg:pt-2' : 'pt-7 lg:pt-8'}
           `}
         >
           {isNew && (
             <span className='sr-only'>
-              {
-                t('newCourse', { context: t(context) }) + ":"
-              }
+              {t('newCourse', { context: t(context) }) + ":"}
             </span>
           )}
           {title}
         </h3>
-        <p
-          className='
-            text-base text-gray-600 md:text-lg leading-relaxed pb-2
-            xl:col-start-1 xl:row-start-3
-          '
-        >
+        <p className='
+          text-base text-gray-600 md:text-lg leading-relaxed pb-2
+          xl:col-start-1 xl:row-start-3
+        '>
           {text}
         </p>
-        <div
-          className={`
-            max-w-full overflow-hidden rounded-xl xl:col-start-2 xl:row-start-1
-            xl:row-span-5 xl:min-h-0 xl:self-center
-            ${context === 'partners'
-              ? 'rounded-lg h-48 flex justify-center xl:mb-4'
-              : 'rounded-xl max-h-full h-80'
-            }
-          `}
-        >
+        <div className={`
+          max-w-full overflow-hidden rounded-xl xl:col-start-2 xl:row-start-1
+          xl:row-span-5 xl:min-h-0 xl:self-center
+          ${context === 'partners'
+            ? 'rounded-lg h-48 flex justify-center xl:mb-4'
+            : 'rounded-xl max-h-full h-80'
+          }
+        `}>
           <Image
             alt={alt}
             src={image}
@@ -119,12 +105,9 @@ export function LandingCoursesCard({
             `}
           />
         </div>
-        <footer
-          className='
-            order-4 md:mt-auto xl:mt-0
-            xl:col-start-1 xl:row-start-4
-          '
-        >
+        <footer className='
+          order-4 md:mt-auto xl:mt-0 xl:col-start-1 xl:row-start-4
+        '>
           <Link
             href={path}
             className={`

@@ -63,6 +63,7 @@ export default async function Footer() {
   ];
 
   // TODO: Fix slightly too much space between headings and content.
+  // TODO: Privacy policy and terms links needs to be updated, as they are currently stating incorrect info.
   return (
     <footer className='w-full text-kv-white bg-jobloop-primary-grey'>
       <div className='
@@ -217,13 +218,11 @@ export default async function Footer() {
         <p className='text-gray-400 text-sm'>
           &copy; {new Date().getFullYear()} {t('footer.copyright')}
         </p>
-        {/* TODO: Update and translate this once legal pages exist. */}
         <ul
           className='flex gap-6 text-sm'
-          // aria-label='Legal links'
+          aria-label='Legal links'
         >
           <li>
-            {/* TODO: Have a Privacy Policy page, or remove this link! */}
             <Link
               href='/om-oss'
               className='
@@ -235,7 +234,6 @@ export default async function Footer() {
             </Link>
           </li>
           <li>
-            {/* TODO: Have a Terms of Service page, or remove this link! */}
             <Link
               href='/kontakt'
               className='

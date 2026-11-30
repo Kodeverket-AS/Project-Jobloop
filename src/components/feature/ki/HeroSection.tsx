@@ -11,7 +11,6 @@ export default async function HeroSection() {
   const t = await getTranslations('ki.hero');
   const t1 = await getTranslations('base.header.navigation');
 
-  // TODO: Deal with divs.
   return (
     <div className='w-full grid md:grid-cols-2 gap-8'>
       <h1

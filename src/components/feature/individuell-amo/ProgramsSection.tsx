@@ -92,17 +92,17 @@ export default function ProgramsSection() {
               '
             >
               <div className='flex items-center gap-4'>
+                <h3 className='text-xl font-bold'>
+                  {program.undertittel}
+                </h3>
                 <Icon
                   className='
                     w-14 h-14 p-4 flex-none flex self-center justify-self-center
                     text-2xl text-jobloop-secondary-green rounded-full
-                    bg-jobloop-primary-green/20
+                    bg-jobloop-primary-green/20 order-first
                   '
                   aria-hidden='true'
                 />
-                <h3 className='text-xl font-bold'>
-                  {program.undertittel}
-                </h3>
               </div>
               <p className='text-neutral-600'>{program.intro}</p>
 

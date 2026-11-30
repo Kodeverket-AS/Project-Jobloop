@@ -35,7 +35,6 @@ export function HamburgerMenu({ links, altColor }: MenuProps) {
     returnFocusRef: triggerRef
   });
 
-  // TODO: Add hover/touch styles for visual touch feedback for mobile?
   return (
     <>
       <button

@@ -22,7 +22,6 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-// TODO: Make sure that project leader info is correct before publishing (should there be multiple people mentioned, or should there just be one contact person for the Gjensidige offer?)
 export default async function Forberedelse() {
   const t = await getTranslations('gjensidige');
   const list = (key: string) =>
@@ -337,7 +336,6 @@ export default async function Forberedelse() {
                   '>
                     <a
                       href={`tel:${projectLeader.phone}`}
-                      // TODO: Consider changing the after:content to a horizontal line on small screens?
                       className='
                         w-max flex items-center gap-2 text-[#555]
                         hover:text-[#4AB5A3] motion-safe:transition-colors

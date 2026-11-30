@@ -108,8 +108,6 @@ h6 {
 }
 
 /* Solution for removing double-links in landing cards. */
-/* TODO: Implement focus styles across the site for accessibility and consistency. */
-/* TODO: Change focus styles for buttons to use a class that can be used globally. */
 .landing-card footer a:focus-visible > span {
   outline: none;
   box-shadow: 0 0 0 2px blue;
