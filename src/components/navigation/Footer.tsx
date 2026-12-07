@@ -62,7 +62,6 @@ export default async function Footer() {
     }
   ];
 
-  // TODO: Fix slightly too much space between headings and content.
   // TODO: Privacy policy and terms links needs to be updated, as they are currently stating incorrect info.
   return (
     <footer className='w-full text-kv-white bg-jobloop-primary-grey'>

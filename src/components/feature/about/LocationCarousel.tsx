@@ -1,10 +1,10 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useId } from 'react';
 import type { Swiper as SwiperType } from 'swiper';
 import { Swiper, SwiperSlide } from 'swiper/react';
-import { A11y, Keyboard, Pagination, Autoplay } from 'swiper/modules';
-import { FaPause, FaPlay } from 'react-icons/fa';
+import { A11y, Keyboard, Pagination, Autoplay, Navigation } from 'swiper/modules';
+import { FaPause, FaPlay, FaAngleLeft, FaAngleRight } from 'react-icons/fa';
 import { useTranslations } from 'next-intl';
 import Image from 'next/image';
 
@@ -23,13 +23,15 @@ export function LocationCarousel() {
     { name: 'Ålesund', src: '/Ålesund.webp' },
   ];
 
-  // TODO: Find out if and how to add in navigation buttons that are accessible and can be placed correctly.
-  // TODO: Attempt to clean up divs
   const [swiper, setSwiper] = useState<SwiperType | null>(null);
   const [reducedMotion, setReducedMotion] = useState(false);
   const [userPaused, setUserPaused] = useState(false);
 
   const isPaused = reducedMotion || userPaused;
+
+  const controlsId = useId();
+  const controlSelector = (name: string) =>
+    `[data-carousel-control="${controlsId}-${name}"]`;
 
   // Watch prefers-reduced-motion
   useEffect(() => {
@@ -63,11 +65,13 @@ export function LocationCarousel() {
 
   return (
     <section
+      role='region'
+      aria-roledescription='carousel'
+      aria-labelledby='location-carousel-title'
       className={`
         w-full max-w-[1536px] mx-auto py-16 rounded-xl bg-linear-to-br
         from-jobloop-primary-green/50 via-white to-jobloop-primary-orange/50
       `}
-      aria-labelledby='location-carousel-title'
     >
       <div className='relative container mx-auto px-4 text-center'>
         <h2
@@ -103,18 +107,16 @@ export function LocationCarousel() {
         </button>
 
         <Swiper
-          modules={[A11y, Keyboard, Pagination, Autoplay]}
+          modules={[A11y, Keyboard, Pagination, Autoplay, Navigation]}
           wrapperTag={'ul'}
           className='relative max-w-7xl mx-auto locations-swiper motion-reduce:transition-none'
-          role='region'
-          aria-roledescription='carousel'
 
           onSwiper={setSwiper}
 
           // Accessibility
           a11y={{
             enabled: true,
-            wrapperLiveRegion: true, // TODO: Find out why this does not turn the aria-live to polite.
+            wrapperLiveRegion: true,
             firstSlideMessage: t('about.locations.labels.firstSlide'),
             lastSlideMessage: t('about.locations.labels.lastSlide'),
             nextSlideMessage: t('about.locations.labels.nextSlide'),
@@ -128,8 +130,15 @@ export function LocationCarousel() {
             enabled: true,
           }}
 
+          // Navigation
+          navigation={{
+            prevEl: controlSelector('previous'),
+            nextEl: controlSelector('next'),
+          }}
+
           // Pagination
           pagination={{
+            el: controlSelector('pagination'),
             enabled: true,
             clickable: true,
             bulletElement: 'button',
@@ -228,6 +237,36 @@ export function LocationCarousel() {
             </SwiperSlide>
           ))}
         </Swiper>
+        <div className='flex flex-row justify-center align-center gap-2 mt-8 w-auto'>
+          <button
+            type='button'
+            data-carousel-control={`${controlsId}-previous`}
+            aria-label={t('about.locations.labels.prevSlide')}
+            className='focus-visible:outline-2 cursor-pointer'
+          >
+            <FaAngleLeft
+              className='w-8 h-8 text-jobloop-primary-orange hover:text-jobloop-primary-green'
+              aria-hidden='true'
+            />
+          </button>
+
+          <div
+            className='swiper-pagination locations-pagination w-fit relative! my-auto'
+            data-carousel-control={`${controlsId}-pagination`}
+          />
+
+          <button
+            type='button'
+            data-carousel-control={`${controlsId}-next`}
+            aria-label={t('about.locations.labels.nextSlide')}
+            className='focus-visible:outline-2 cursor-pointer'
+          >
+            <FaAngleRight
+              className='w-8 h-8 text-jobloop-primary-orange hover:text-jobloop-primary-green'
+              aria-hidden='true'
+            />
+          </button>
+        </div>
       </div>
 
       <style jsx global>{`
