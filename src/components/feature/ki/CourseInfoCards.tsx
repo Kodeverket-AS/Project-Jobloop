@@ -18,7 +18,6 @@ const CARDS: CardConfig[] = [
   {key: 'location', border: 'orange'}
 ];
 
-// TODO: H2 needs a different color that has better contrast with the background.
 export default function CourseInfoCards() {
   const cardsRef = useRef<HTMLUListElement>(null);
 

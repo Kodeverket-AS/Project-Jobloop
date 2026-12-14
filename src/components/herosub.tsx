@@ -13,7 +13,6 @@ export default async function HeroSub({
 }: Pick<Tiltak, 'image' | 'introtext' | 'heading'> & { department?: string }) {
   const t = await getTranslations("dictionary");
 
-  // TODO: Ensure that image has aria label or is hidden if only decorative.
   // TODO: Improve the fallback introtext, currently it can be confusing for users who see this (e.g. on the "/loop" page).
   return (
     <section

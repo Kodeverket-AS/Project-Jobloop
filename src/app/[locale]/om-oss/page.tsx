@@ -60,16 +60,8 @@ export default async function OmOss() {
     },
   ];
 
-  /**
-   * Problem: "About us" has some big blocks of text that would benefit from
-   * better structuring and possibly breaking into smaller sections.
-   * 
-   * Visual content such as images or visualizations of statistics could help
-   * break up the text and make the page more engaging.
-   * 
-   // TODO: Break down large text blocks into smaller sections for better readability.
-   // TODO: Consider highlighting key points for easier reading (reference guides for writing in an accessible way for those with conditions such as dyslexia or ADHD).
-   */
+
+  // TODO: Consider breaking down large text blocks into smaller sections, and highlighting key points for easier reading (reference guides for writing in an accessible way for those with conditions such as dyslexia or ADHD).
   return (
     <main
       id='main'
@@ -159,7 +151,6 @@ export default async function OmOss() {
           {t('about.cta-1.text')}
         </p>
         <LinkButtonAnimatedWithIcon
-          // TODO: Improve sizing on small screens.
           Path={'/kontakt'}
           Text={t('about.cta-1.label')}
         />

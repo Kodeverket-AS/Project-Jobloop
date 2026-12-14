@@ -23,7 +23,7 @@ export default async function HeroSection() {
           ${caveat.className}
         `}
       >
-        {t.rich('subtitle', { // TODO: Try to get rid of the <br></br> tags in the translation files, CSS should handle line breaks instead!
+        {t.rich('subtitle', {
           br: () => <br />
         })}
       </h1>

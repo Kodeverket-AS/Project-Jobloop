@@ -122,7 +122,7 @@ export default function ProgramsSection() {
                 ))}
               </dl>
 
-              <a // TODO: The link says "Last ned produktark – {program.tittel}", but the URLs end in .html, and opens in a new tab. Ensure that the link text matches what the user gets (e.g., "Åpne produktark – {program.tittel}" or "Les mer – {program.tittel}").
+              <a // TODO: The link says "Last ned produktark – {program.tittel}", but the URLs end in .html, and opens in a new tab. Ensure that the link text matches what the user gets (e.g., "Åpne produktark – {program.tittel}" or "Les mer – {program.tittel}"). OR, change the file from .html to .pdf
                 href={program.pdfHref}
                 target='_blank'
                 rel='noopener noreferrer'

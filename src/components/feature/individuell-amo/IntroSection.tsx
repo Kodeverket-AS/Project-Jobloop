@@ -21,7 +21,6 @@ const cards = [
   }
 ]
 
-// TODO: Deal with divs
 // TODO: Translate this!
 export default function IntroSection() {
   return (

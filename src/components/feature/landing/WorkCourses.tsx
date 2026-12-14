@@ -78,7 +78,7 @@ export default async function WorkCourses() {
         isButton={false}
         direction='reverse'
       />
-      <PartnerProject // TODO: Try to move this into the list below.
+      <PartnerProject
         title={t('work.partner.title')}
         text={t('work.partner.text')}
         image={KodehodeImage}
@@ -90,7 +90,6 @@ export default async function WorkCourses() {
       />
       <ul
         className='grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-4 auto-rows-auto'
-        // TODO: Add list label.
       >
         {courses.map((card, index) => (
           <LandingCoursesCard key={index} context="work" {...card} />

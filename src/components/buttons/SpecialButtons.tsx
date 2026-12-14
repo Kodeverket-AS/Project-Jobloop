@@ -14,7 +14,6 @@ interface ButtonProps {
   Aria?: string;
 }
 
-// TODO: Change the path based on locale (so instead of "Link to subpage /kontakt", it uses the localized path)
 export function KontaktButton({ Path, Text }: ButtonProps) {
   const t = useTranslations('dictionary');
 

@@ -54,86 +54,94 @@ export default function TeamSection() {
     },
   ];
 
-  // TODO: Deal with divs and restructure.
   return (
-    <section className='w-full'>
-      <div className='w-full text-center mb-12'>
-        <div className='inline-block'>
-          <h2 className='text-4xl md:text-5xl font-bold text-kv-black mb-4'>Vårt team</h2>
-          <div className='block w-full h-1 bg-jobloop-primary-green mt-2 mb-6'></div>
-        </div>
-      </div>
-
-      <div className='grid lg:grid-cols-3 gap-8'>
+    <section
+      className='w-full'
+      aria-labelledby='team-section-heading'
+    >
+      <h2
+        id='team-section-heading'
+        className='
+          text-4xl md:text-5xl font-bold text-kv-black text-center mb-18
+          max-w-36 mx-auto border-b-4 border-jobloop-primary-green pb-4
+        '
+      >
+        Vårt team
+      </h2>
+      <ul className='grid lg:grid-cols-3 gap-8'>
         {teamMembers.map((member) => (
-          <div
+          <li
             key={member.name}
-            className='bg-white rounded-2xl shadow-xl border-2 border-jobloop-primary-green/20 p-6 hover:shadow-2xl transition-all duration-300 flex flex-col'
+            className='bg-white rounded-2xl shadow-xl border-2 border-jobloop-primary-green/20 p-6 hover:shadow-2xl transition-all duration-300 flex flex-col items-center mb-6'
           >
-            <div className='flex flex-col items-center mb-6'>
-              <div className='relative w-48 h-48 overflow-hidden rounded-full border-4 border-jobloop-primary-green shadow-lg mb-4'>
-                {member.image ? (
-                  <Image
-                    src={member.image}
-                    alt={member.name}
-                    width={200}
-                    height={200}
-                    className='object-cover w-full h-full'
-                  />
-                ) : (
-                  <div className='w-full h-full bg-jobloop-primary-green/10 flex items-center justify-center'>
-                    <span className='text-5xl font-bold text-jobloop-primary-green'>
-                      {member.name
-                        .split(' ')
-                        .map((n) => n[0])
-                        .join('')}
-                    </span>
-                  </div>
-                )}
-              </div>
-              <h3 className='text-2xl font-bold text-kv-black mb-2'>{member.name}</h3>
-              <p
-                className='text-lg font-semibold text-jobloop-primary-green mb-4 text-center'
-                style={{ height: '3rem' }}
+            <h3 className='text-2xl font-bold text-kv-black mb-2'>{member.name}</h3>
+            <p
+              className='text-lg font-semibold text-jobloop-primary-green mb-4 text-center'
+              style={{ height: '3rem' }}
+            >
+              {member.role}
+            </p>
+
+            {(member.email || member.phone) && (
+              <address
+                className='w-full space-y-2 not-italic'
+                style={{ height: '2.5rem' }}
               >
-                {member.role}
-              </p>
-              <div className='w-full' style={{ height: '2.5rem' }}>
-                {(member.email || member.phone) && (
-                  <div className='w-full space-y-2'>
-                    {member.email && (
-                      <a
-                        href={`mailto:${member.email}`}
-                        className='flex items-center justify-center gap-2 text-jobloop-primary-green hover:text-jobloop-primary-orange transition-colors duration-300 text-sm font-medium'
-                        title={`Skicka e-post till ${member.name}`}
-                      >
-                        <LuMail className='w-4 h-4' />
-                        <span className='hover:underline'>{member.email}</span>
-                      </a>
-                    )}
-                    {member.phone && (
-                      <a
-                        href={`tel:${formatTelHref(member.phone)}`}
-                        className='flex items-center justify-center gap-2 text-jobloop-primary-green hover:text-jobloop-primary-orange transition-colors duration-300 text-sm font-medium'
-                        title={`Ring ${member.name}`}
-                      >
-                        <span className='hover:underline'>{member.phone}</span>
-                      </a>
-                    )}
-                  </div>
+                {member.email && (
+                  <a
+                    href={`mailto:${member.email}`}
+                    className='flex items-center justify-center gap-2 text-jobloop-primary-green hover:text-jobloop-primary-orange transition-colors duration-300 text-sm font-medium'
+                    title={`Skicka e-post till ${member.name}`}
+                  >
+                    <LuMail
+                      className='w-4 h-4'
+                      aria-hidden='true'
+                    />
+                    <span className='hover:underline'>{member.email}</span>
+                  </a>
                 )}
-              </div>
+                {member.phone && (
+                  <a
+                    href={`tel:${formatTelHref(member.phone)}`}
+                    className='flex items-center justify-center gap-2 text-jobloop-primary-green hover:text-jobloop-primary-orange transition-colors duration-300 text-sm font-medium'
+                    title={`Ring ${member.name}`}
+                  >
+                    <span className='hover:underline'>{member.phone}</span>
+                  </a>
+                )}
+              </address>
+            )}
+            <div className='order-first relative w-48 h-48 overflow-hidden rounded-full border-4 border-jobloop-primary-green shadow-lg mb-4'>
+              {member.image ? (
+                <Image
+                  src={member.image}
+                  alt={member.name}
+                  width={200}
+                  height={200}
+                  className='object-cover w-full h-full'
+                />
+              ) : (
+                <div className='w-full h-full bg-jobloop-primary-green/10 flex items-center justify-center'>
+                  <span className='text-5xl font-bold text-jobloop-primary-green'>
+                    {member.name
+                      .split(' ')
+                      .map((n) => n[0])
+                      .join('')}
+                  </span>
+                </div>
+              )}
             </div>
+
             {member.description.length > 0 && (
-              <div className='space-y-3 text-neutral-700 text-sm leading-relaxed'>
+              <div className='space-y-3 text-neutral-700 text-sm leading-relaxed mt-6'>
                 {member.description.map((paragraph, idx) => (
                   <p key={idx}>{paragraph}</p>
                 ))}
               </div>
             )}
-          </div>
+          </li>
         ))}
-      </div>
+      </ul>
     </section>
   );
 }

@@ -6,8 +6,6 @@ import { getTranslations } from 'next-intl/server';
 export default async function LandingHero() {
   const t = await getTranslations('landing');
 
-  // TODO: Find out if this should be in main, as it is currently orphaned.
-  // TODO: Clean up divs and reorder elements.
   return (
     <section
       className='

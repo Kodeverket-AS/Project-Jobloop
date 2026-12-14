@@ -12,7 +12,6 @@ export async function TeamMember({ name, role, image }: TeamMemberProps) {
   const t = await getTranslations('about');
   const t1 = await getTranslations('contact');
 
-  // TODO: Consider making the links scroll and highlight the member on the contact page.
   return (
     <Link
       href='/kontakt'

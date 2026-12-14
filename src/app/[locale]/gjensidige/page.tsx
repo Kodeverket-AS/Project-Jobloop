@@ -114,7 +114,6 @@ export default async function Pilot() {
     },
   ];
 
-  // TODO: Add a small explanation for what OT means (oppfølgingstjenesten)
   return (
     <main className='
       min-h-screen bg-[#f4f6f8] font-["Segoe_UI",Arial,sans-serif]
