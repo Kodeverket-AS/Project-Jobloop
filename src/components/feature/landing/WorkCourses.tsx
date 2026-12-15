@@ -2,6 +2,7 @@ import { getTranslations } from 'next-intl/server';
 import { IntroSectionReverse, PartnerProject } from '@/components/layout-components';
 import { CoursesCard } from '@/components/ui/cards/Courses';
 import { QuoteCard } from '@/components/ui/cards/Quotes';
+import { DIGITALE_TALENTER_AKTIV, LOOP_AKTIV } from '@/config/tilbud';
 
 // Images
 import JobbtilbudBilde from '@public/kodehode_gruppe.webp';
@@ -22,13 +23,17 @@ export default async function WorkCourses() {
       alt: t('work.courses.grunnleggendeIT.alt'),
       path: '/grunnleggende-IT',
     },
-    {
-      image: DigitaleTalenter,
-      title: t('work.courses.digitaleTalenter.title'),
-      text: t('work.courses.digitaleTalenter.text'),
-      alt: t('work.courses.digitaleTalenter.alt'),
-      path: '/digitale-talenter',
-    },
+    ...(DIGITALE_TALENTER_AKTIV
+      ? [
+          {
+            image: DigitaleTalenter,
+            title: t('work.courses.digitaleTalenter.title'),
+            text: t('work.courses.digitaleTalenter.text'),
+            alt: t('work.courses.digitaleTalenter.alt'),
+            path: '/digitale-talenter',
+          },
+        ]
+      : []),
     {
       image: IndividuellAmo,
       title: t('work.courses.IndividuellAMO.title'),
@@ -36,13 +41,17 @@ export default async function WorkCourses() {
       alt: t('work.courses.IndividuellAMO.alt'),
       path: '/individuell-AMO',
     },
-    {
-      image: Loop,
-      title: t('work.courses.loop.title'),
-      text: t('work.courses.loop.text'),
-      alt: t('work.courses.loop.alt'),
-      path: '/loop',
-    },
+    ...(LOOP_AKTIV
+      ? [
+          {
+            image: Loop,
+            title: t('work.courses.loop.title'),
+            text: t('work.courses.loop.text'),
+            alt: t('work.courses.loop.alt'),
+            path: '/loop',
+          },
+        ]
+      : []),
   ];
 
   const quotes = [
@@ -83,7 +92,7 @@ export default async function WorkCourses() {
         isButton
         btnVariant={'externalLink'}
       />
-      <div className='grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-4 auto-rows-fr'>
+      <div className='grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-4 auto-rows-fr md:[&>*:last-child:nth-child(odd)]:col-span-2 md:[&>*:last-child:nth-child(odd)]:w-[calc(50%-0.5rem)] md:[&>*:last-child:nth-child(odd)]:mx-auto'>
         {courses.map((card, index) => (
           <CoursesCard key={index} {...card} />
         ))}

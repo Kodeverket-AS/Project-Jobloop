@@ -1,3 +1,5 @@
+import { DIGITALE_TALENTER_AKTIV } from '@/config/tilbud';
+
 export type IndividuellAmoProgram = {
   slug: string;
   tittel: string;
@@ -12,7 +14,7 @@ export type IndividuellAmoProgram = {
 
 const DM_BASE = 'https://jobloop-dm.vercel.app/';
 
-export const individuellAmoPrograms: IndividuellAmoProgram[] = [
+const allePrograms: IndividuellAmoProgram[] = [
   {
     slug: 'kodehode',
     tittel: 'Kodehode',
@@ -81,3 +83,7 @@ export const individuellAmoPrograms: IndividuellAmoProgram[] = [
     pdfHref: `${DM_BASE}${encodeURIComponent('Oppfolging og karriereveiledning - Individuell AMO.dc.html')}`,
   },
 ];
+
+export const individuellAmoPrograms = allePrograms.filter(
+  (program) => program.slug !== 'digitale-talenter' || DIGITALE_TALENTER_AKTIV
+);

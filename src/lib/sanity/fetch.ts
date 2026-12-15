@@ -6,6 +6,7 @@ import {
   sanityGenerateTiltakQuery,
 } from './queries';
 import { sanityFetch } from './client';
+import { DIGITALE_TALENTER_AKTIV } from '@/config/tilbud';
 
 /**
  * This function is responsible for getting all translations for a single tiltak and
@@ -59,8 +60,16 @@ export async function getContacts(): Promise<Contacts[]> {
   const query = sanityGenerateContactsQuery();
   const tags = ['sanity', baseType];
 
-  return await sanityFetch<Contacts[]>({
+  const contacts = await sanityFetch<Contacts[]>({
     query,
     tags,
   });
+
+  if (DIGITALE_TALENTER_AKTIV) return contacts;
+
+  // Skjul avdelingen på kontaktkort og i filteret mens tilbudet er inaktivt
+  return contacts.map((contact) => ({
+    ...contact,
+    company: contact.company?.filter((c) => c?.trim().toLowerCase() !== 'digitale talenter'),
+  }));
 }

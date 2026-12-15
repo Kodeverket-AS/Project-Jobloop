@@ -5,6 +5,10 @@ import { useEffect, useCallback, useRef, useState, useMemo } from 'react';
 import { useTranslations } from 'next-intl';
 import { ContactGroup } from '@/components/contacts/ContactGroup';
 
+// Sanity values can contain stray spaces (e.g. "Learnwell "), so normalize before comparing
+const normalize = (value?: string | null) =>
+  (value ?? '').trim().replace(/\s+/g, ' ').toLowerCase();
+
 export default function ContactContainer({ data = [] }: { data: Contacts[] }) {
   const [filtered, setFiltered] = useState<Contacts[]>(data);
   const [isFiltered, setIsFiltered] = useState<boolean>(false);
@@ -34,14 +38,14 @@ export default function ContactContainer({ data = [] }: { data: Contacts[] }) {
 
   // Apply filter
   const doFilter = useCallback(() => {
-    const deptVal = (departmentSelect.current?.value ?? '').toLowerCase();
-    const nameVal = (nameInput.current?.value ?? '').toLowerCase();
+    const deptVal = normalize(departmentSelect.current?.value);
+    const nameVal = normalize(nameInput.current?.value);
 
     const result = data.filter((p) => {
       const matchesDept = deptVal
-        ? (p.company ?? []).some((c) => (c ?? '').toLowerCase() === deptVal)
+        ? (p.company ?? []).some((c) => normalize(c) === deptVal)
         : true;
-      const fullName = `${p.fname ?? ''} ${p.lname ?? ''}`.trim().toLowerCase();
+      const fullName = normalize(`${p.fname ?? ''} ${p.lname ?? ''}`);
       const matchesName = nameVal ? fullName.includes(nameVal) : true;
       return matchesDept && matchesName;
     });

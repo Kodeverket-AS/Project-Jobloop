@@ -1,10 +1,23 @@
 import { type NextConfig } from 'next';
 import createNextIntlPlugin from 'next-intl/plugin';
+import { DIGITALE_TALENTER_AKTIV, LOOP_AKTIV } from './src/config/tilbud';
 
 // NextJS configuration
 const nextConfig: NextConfig = {
   images: {
     remotePatterns: [{ protocol: 'https', hostname: 'cdn.sanity.io' }],
+  },
+  async redirects() {
+    const skjulteSider = [
+      ...(DIGITALE_TALENTER_AKTIV ? [] : ['digitale-talenter']),
+      ...(LOOP_AKTIV ? [] : ['loop']),
+    ];
+
+    // Midlertidig, så sidene kan tas i bruk igjen på samme adresse
+    return skjulteSider.flatMap((side) => [
+      { source: `/${side}`, destination: '/', permanent: false },
+      { source: `/:locale(nb|sv|en)/${side}`, destination: '/:locale', permanent: false },
+    ]);
   },
   async rewrites() {
     return [

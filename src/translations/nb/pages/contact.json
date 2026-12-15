@@ -21,7 +21,7 @@
     "filter": "Viser {filtered} av {total} ansatte",
     "empty": {
       "text": "Beklager, ditt søk ga ingen resultater.",
-      "label": "røv et annet søk"
+      "label": "Prøv et annet søk"
     }
   }
 }
