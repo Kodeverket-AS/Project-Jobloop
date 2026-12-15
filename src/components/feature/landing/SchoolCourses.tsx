@@ -1,6 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 import { IntroSectionReverse } from '@/components/layout-components';
 import { SchoolCoursesCard } from '@/components/ui/cards/SchoolCourses';
+import { LOOP_AKTIV } from '@/config/tilbud';
 
 // Images
 import Læringstilbud from '@public/læringstilbud.webp';
@@ -36,13 +37,17 @@ export default async function SchoolCourses() {
       alt: t('school.courses.spillbasert.alt'),
       path: '/spillbasert',
     },
-    {
-      title: t('school.courses.loop.title'),
-      text: t('school.courses.loop.text'),
-      image: Loop,
-      alt: t('school.courses.loop.alt'),
-      path: '/loop',
-    },
+    ...(LOOP_AKTIV
+      ? [
+          {
+            title: t('school.courses.loop.title'),
+            text: t('school.courses.loop.text'),
+            image: Loop,
+            alt: t('school.courses.loop.alt'),
+            path: '/loop',
+          },
+        ]
+      : []),
     {
       title: t('school.courses.ki.title'),
       text: t('school.courses.ki.text'),
@@ -72,7 +77,7 @@ export default async function SchoolCourses() {
           isButton={false}
           alt={t('school.image.alt')}
         />
-        <div className='grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-4 auto-rows-fr'>
+        <div className='grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-4 auto-rows-fr md:[&>*:last-child:nth-child(odd)]:col-span-2 md:[&>*:last-child:nth-child(odd)]:w-[calc(50%-0.5rem)] md:[&>*:last-child:nth-child(odd)]:mx-auto'>
           {courses.map((card, index) => (
             <SchoolCoursesCard
               key={index}

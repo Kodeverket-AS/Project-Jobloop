@@ -9,6 +9,7 @@ import {
   LuMonitor,
   LuPalette,
 } from 'react-icons/lu';
+import { DIGITALE_TALENTER_AKTIV } from '@/config/tilbud';
 import { individuellAmoPrograms } from './programs';
 
 const icons = {
@@ -45,7 +46,9 @@ export default function ProgramsSection() {
   return (
     <section className='w-full flex flex-col gap-8'>
       <div className='text-center max-w-3xl mx-auto'>
-        <h2 className='text-3xl md:text-4xl font-bold'>Våre fem individuelle løp</h2>
+        <h2 className='text-3xl md:text-4xl font-bold'>
+          Våre {DIGITALE_TALENTER_AKTIV ? 'fem' : 'fire'} individuelle løp
+        </h2>
         <p className='text-lg text-neutral-600 mt-3'>
           Velg tilbudet som passer deg best, eller ta kontakt så finner vi det sammen.
         </p>

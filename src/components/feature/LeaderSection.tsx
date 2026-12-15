@@ -2,7 +2,11 @@ import { type Tiltak } from '@/types/sanity/sanity.types';
 import Image from 'next/image';
 import { PortableText } from '@portabletext/react';
 import { urlFor } from '@/lib/Sanity';
-import { getTranslations } from 'next-intl/server';
+import { getLocale, getTranslations } from 'next-intl/server';
+import { getPathname } from '@/i18n/navigation';
+import { type AvailableLocales } from '@/i18n/routing';
+import { getContacts } from '@/lib/sanity/fetch';
+import { contactAnchor } from '@/util/contactAnchor';
 
 export default async function LeaderSection({ leaders }: { leaders: Tiltak['courseLeaders'] }) {
   if (!leaders || leaders.length === 0) {
@@ -10,6 +14,28 @@ export default async function LeaderSection({ leaders }: { leaders: Tiltak['cour
   }
 
   const t = await getTranslations('base.components.courseLeaders');
+  const locale = (await getLocale()) as AvailableLocales;
+  const contactPath = getPathname({ href: '/kontakt', locale });
+  const contactAnchors = (await getContacts())
+    .map(({ fname, lname }) => contactAnchor(`${fname ?? ''} ${lname ?? ''}`))
+    .filter(Boolean);
+
+  // Only link leaders that actually have a card on the contact page. Falls back to matching on
+  // first + last name, since middle names and initials can differ between the two in Sanity.
+  const getContactHref = (name?: string) => {
+    const anchor = contactAnchor(name);
+    if (!anchor) return undefined;
+
+    const firstAndLast = (value: string) => value.replace(/-.*-/, '-');
+    const similar = contactAnchors.filter((c) => firstAndLast(c) === firstAndLast(anchor));
+    const match = contactAnchors.includes(anchor)
+      ? anchor
+      : similar.length === 1
+        ? similar[0]
+        : undefined;
+
+    return match && `${contactPath}#${match}`;
+  };
 
   return (
     <div className='w-full max-w-[1536px] mx-auto px-4 space-y-8'>
@@ -35,7 +61,7 @@ export default async function LeaderSection({ leaders }: { leaders: Tiltak['cour
                     width={300}
                     height={300}
                     alt={courseLeader.image?.alt || `Bilde av ${courseLeader.name}`}
-                    className='object-cover w-32 h-32 sm:w-40 sm:h-40 lg:w-44 lg:h-44 group-hover:scale-105 transition-transform duration-300'
+                    className='object-cover object-top w-32 h-32 sm:w-40 sm:h-40 lg:w-44 lg:h-44 group-hover:scale-105 transition-transform duration-300'
                   />
                 ) : (
                   <div className='w-32 h-32 sm:w-40 sm:h-40 lg:w-44 lg:h-44 flex items-center justify-center'>
@@ -55,6 +81,14 @@ export default async function LeaderSection({ leaders }: { leaders: Tiltak['cour
                   </div>
                 )}
                 <div className='absolute inset-0 bg-linear-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300' />
+                {getContactHref(courseLeader.name) && (
+                  <a
+                    href={getContactHref(courseLeader.name)}
+                    aria-hidden
+                    tabIndex={-1}
+                    className='absolute inset-0'
+                  />
+                )}
               </div>
             </div>
             <div className='w-full md:w-2/3 space-y-2 md:space-y-3 min-w-0'>
@@ -64,7 +98,13 @@ export default async function LeaderSection({ leaders }: { leaders: Tiltak['cour
                 </h3>
               </div>
               <p className='text-base font-semibold text-jobloop-primary-green'>
-                {courseLeader.name}
+                {getContactHref(courseLeader.name) ? (
+                  <a href={getContactHref(courseLeader.name)} className='hover:underline'>
+                    {courseLeader.name}
+                  </a>
+                ) : (
+                  courseLeader.name
+                )}
               </p>
               {courseLeader.description && (
                 <div className='prose prose-sm sm:prose max-w-none text-gray-700 leading-relaxed'>
